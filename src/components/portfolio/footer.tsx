@@ -2,9 +2,11 @@
 
 import { motion } from 'framer-motion';
 
+const currentYear = new Date().getFullYear();
+
 export default function Footer() {
   return (
-    <footer className="relative border-t border-border bg-card/50">
+    <footer className="relative border-t border-border/50 bg-card/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           {/* Logo */}
@@ -27,10 +29,10 @@ export default function Footer() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-sm text-muted-foreground"
           >
-            &copy; {new Date().getFullYear()} Farhan Ahmad. All rights reserved.
+            &copy; {currentYear} Farhan Ahmad. All rights reserved.
           </motion.p>
 
-          {/* Social / Quick links */}
+          {/* Quick links */}
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -44,7 +46,7 @@ export default function Footer() {
             >
               Email
             </a>
-            <span className="text-border">|</span>
+            <span className="text-border/50">|</span>
             <a
               href="#work"
               className="text-sm text-muted-foreground hover:text-primary transition-colors duration-200"

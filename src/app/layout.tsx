@@ -27,6 +27,11 @@ export const metadata: Metadata = {
     "Business Websites",
   ],
   authors: [{ name: "Farhan Ahmad" }],
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/favicon.png",
+  },
   openGraph: {
     title: "Farhan Ahmad | Web Designer & Developer",
     description:
@@ -36,8 +41,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Farhan Ahmad | Web Designer & Developer",
-    description:
-      "I Build Fast, Modern Websites for Your Business.",
+    description: "I Build Fast, Modern Websites for Your Business.",
   },
 };
 

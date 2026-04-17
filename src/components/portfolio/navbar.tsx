@@ -16,7 +16,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', onScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
@@ -25,9 +25,9 @@ export default function Navbar() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? 'bg-background/80 backdrop-blur-xl border-b border-border shadow-lg shadow-black/20'
+          ? 'bg-background/60 backdrop-blur-2xl border-b border-border/50 shadow-lg shadow-black/10'
           : 'bg-transparent'
       }`}
     >
@@ -36,15 +36,19 @@ export default function Navbar() {
           {/* Logo */}
           <motion.a
             href="#home"
-            className="relative group"
+            className="relative group flex items-center gap-1"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <span className="text-xl sm:text-2xl font-bold tracking-tight">
+            <img
+              src="/favicon.png"
+              alt="Farhan Ahmad"
+              className="w-8 h-8 rounded-lg object-cover"
+            />
+            <span className="text-xl sm:text-2xl font-bold tracking-tight ml-1">
               <span className="text-foreground">Farhan</span>
               <span className="text-primary">.</span>
             </span>
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
           </motion.a>
 
           {/* Desktop Nav */}
@@ -58,12 +62,12 @@ export default function Navbar() {
                 whileTap={{ y: 0 }}
               >
                 {link.label}
-                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-1/2" />
+                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-1/2 rounded-full" />
               </motion.a>
             ))}
             <motion.a
               href="#contact"
-              className="ml-4 px-5 py-2.5 text-sm font-medium bg-primary text-primary-foreground rounded-full hover:opacity-90 transition-all duration-200 shadow-lg shadow-primary/20"
+              className="ml-3 px-5 py-2.5 text-sm font-medium bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-all duration-200 shadow-lg shadow-primary/20"
               whileHover={{ scale: 1.05, y: -1 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -74,10 +78,10 @@ export default function Navbar() {
           {/* Mobile toggle */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2 text-foreground hover:text-primary transition-colors"
+            className="md:hidden p-2.5 rounded-xl text-foreground hover:bg-secondary transition-colors"
             aria-label="Toggle menu"
           >
-            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </nav>
@@ -89,8 +93,8 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden bg-background/95 backdrop-blur-xl border-b border-border"
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            className="md:hidden bg-background/90 backdrop-blur-2xl border-b border-border/50 overflow-hidden"
           >
             <div className="px-4 py-4 space-y-1">
               {navLinks.map((link, i) => (
@@ -101,7 +105,7 @@ export default function Navbar() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.1 }}
                   onClick={() => setMobileOpen(false)}
-                  className="block px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary rounded-lg transition-all duration-200"
+                  className="block px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/80 rounded-xl transition-all duration-200"
                 >
                   {link.label}
                 </motion.a>
@@ -112,7 +116,7 @@ export default function Navbar() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3 }}
                 onClick={() => setMobileOpen(false)}
-                className="block px-4 py-3 text-sm font-medium text-center bg-primary text-primary-foreground rounded-lg mt-2 hover:opacity-90 transition-all"
+                className="block px-4 py-3 text-sm font-medium text-center bg-primary text-primary-foreground rounded-xl mt-3 hover:bg-primary/90 transition-all"
               >
                 Hire Me
               </motion.a>
