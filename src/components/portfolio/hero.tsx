@@ -30,7 +30,7 @@ export default function HeroSection() {
       />
 
       {/* Centered Content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-32 text-center">
         {/* Badge */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
